@@ -1,18 +1,9 @@
 ---
+import Layout from '@/layouts/Layout.astro';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Astro AWS Demo</title>
-  </head>
-  <body>
-    <h1>Hello World!</h1>
-    <h2>Automatically deployed with GitHub Actions!</h2>
-    <p>Running on Amazon S3 + CloudFront.</p>
-  </body>
-</html>
+<Layout title="Home | Astro AWS Demo">
+  <h1>Hello World!</h1>
+  <h2>Automatically deployed with GitHub Actions!</h2>
+  <p>Running on Amazon S3 + CloudFront.</p>
+</Layout>
