@@ -1,8 +1,13 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
+import tailwindcss from '@tailwindcss/vite';
+
+const site = process.env.PUBLIC_SITE_URL ?? 'http://localhost:4321';
 
 export default defineConfig({
-  site: 'https://d3jgxjqpbuq7sf.cloudfront.net',
+  site,
   output: 'static',
   trailingSlash: 'never',
   build: {
@@ -11,5 +16,9 @@ export default defineConfig({
   compressHTML: true,
   experimental: {
     incrementalBuild: true,
+  },
+  integrations: [sitemap(), mdx()],
+  vite: {
+    plugins: [tailwindcss()],
   },
 });
