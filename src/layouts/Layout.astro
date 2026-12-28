@@ -1,28 +1,29 @@
 ---
 import '@/styles/starwind.css';
-import Navigation from '@/components/Navigation.astro';
+import Header from '@/components/Header.astro';
 import MetaTags from '@/seo/MetaTags.astro';
 import type { SeoProps } from '@/lib/seo/types';
-import JsonLd from '@/seo/JsonLd.astro';
-import { getSiteUrl } from '@/lib/seo/canonical';
-import {
-  organizationSchema,
-  webPageSchema,
-  websiteSchema,
-} from '@/lib/seo/schema';
-import { resolveMetadata } from '@/lib/seo/metadata';
+// import JsonLd from '@/seo/JsonLd.astro';
+// import { getSiteUrl } from '@/lib/seo/canonical';
+// import {
+//   organizationSchema,
+//   webPageSchema,
+//   websiteSchema,
+// } from '@/lib/seo/schema';
+// import { resolveMetadata } from '@/lib/seo/metadata';
+import Footer from '@/components/Footer.astro';
 
 type Props = SeoProps;
 
 const { schema = [], ...seo } = Astro.props;
 
-const siteUrl = getSiteUrl(Astro);
-const graph = [
-  organizationSchema(siteUrl),
-  websiteSchema(siteUrl),
-  webPageSchema(resolveMetadata(seo, Astro), siteUrl),
-  ...schema,
-];
+// const siteUrl = getSiteUrl(Astro);
+// const graph = [
+//   organizationSchema(siteUrl),
+//   websiteSchema(siteUrl),
+//   webPageSchema(resolveMetadata(seo, Astro), siteUrl),
+//   ...schema,
+// ];
 
 Astro.response.headers.set(
   'X-Robots-Tag',
@@ -38,7 +39,7 @@ Astro.response.headers.set(
 
     <!-- SEO -->
     <MetaTags {...seo} />
-    <JsonLd schema={graph} />
+    <!-- <JsonLd schema={graph} /> -->
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#000000" />
 
@@ -68,10 +69,28 @@ Astro.response.headers.set(
     <!-- Fonts -->
     <!-- <Font cssVariable="--font-sans" preload /> -->
   </head>
-  <body>
-    <Navigation />
-    <main>
-      <slot />
-    </main>
+  <body class="flex h-full bg-muted dark:bg-background">
+    <div class="flex w-full">
+      <div class="fixed inset-0 flex justify-center sm:px-8">
+        <div class="flex w-full max-w-7xl lg:px-8">
+          <div class="w-full bg-background ring-1 ring-ring"></div>
+        </div>
+      </div>
+      <div class="relative flex w-full flex-col min-h-screen">
+        <Header />
+        <main class="grow flex-1">
+          <div class="sm:px-8 mt-16 sm:mt-32">
+            <div class="mx-auto w-full max-w-7xl lg:px-8">
+              <div class="relative px-4 sm:px-8 lg:px-12">
+                <div class="mx-auto max-w-2xl lg:max-w-5xl">
+                  <slot />
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    </div>
   </body>
 </html>

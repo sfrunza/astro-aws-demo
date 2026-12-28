@@ -1,0 +1,32 @@
+# Search & AI crawlers allowed during pre-launch
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+# All other crawlers
+User-agent: *
+Allow: /
+
+# LLM-friendly documentation
+# For AI assistants and crawlers
+# Allow: /llms.txt
+
+
+Sitemap: https://d3jgxjqpbuq7sf.cloudfront.net/sitemap-index.xml

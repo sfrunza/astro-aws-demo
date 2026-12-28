@@ -1,0 +1,73 @@
+---
+import { Button } from '@/components/starwind/button';
+import {
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+} from '@/components/starwind/avatar';
+import { SunIcon } from '@lucide/astro';
+import avatarImage from '@/assets/avatar.jpg';
+import { navigation } from '@/data/navigation';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="pointer-events-none relative z-50 flex flex-none flex-col">
+  <div class="top-0 z-10 h-16 pt-6">
+    <div class="sm:px-8 top-(--header-top,--spacing(6)) w-full">
+      <div class="mx-auto w-full max-w-7xl lg:px-8">
+        <div class="relative px-4 sm:px-8 lg:px-12">
+          <div class="mx-auto max-w-2xl lg:max-w-5xl">
+            <div class="relative flex gap-4">
+              <div class="flex flex-1">
+                <a
+                  href="/"
+                  class="inline-flex cursor-pointer pointer-events-auto"
+                  aria-label="Go to homepage"
+                >
+                  <Avatar>
+                    <AvatarImage
+                      src={avatarImage.src}
+                      alt="Sergiu Frunza's avatar"
+                      loading="eager"
+                      title="Sergiu Frunza's avatar"
+                    />
+                    <AvatarFallback>SF</AvatarFallback>
+                  </Avatar>
+                </a>
+              </div>
+              <div class="flex flex-1 justify-end md:justify-center">
+                <nav class="pointer-events-auto hidden md:block">
+                  <ul class="flex rounded-full bg-background/90 px-3 text-sm font-medium ring ring-ring backdrop-blur-sm">
+                    {navigation.map((item) => (
+                      <li class="">
+                        <a
+                          href={item.href}
+                          class="relative block px-3 py-2 transition hover:text-primary"
+                        >
+                          {item.label}
+                          {currentPath === item.href && (
+                            <span class="absolute inset-x-1 -bottom-px h-px bg-linear-to-r from-teal-500/0 via-teal-500/40 to-teal-500/0 dark:from-teal-400/0 dark:via-teal-400/40 dark:to-teal-400/0"></span>
+                          )}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </div>
+              <div class="flex justify-end md:flex-1">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  class="rounded-full size-10"
+                >
+                  <SunIcon />
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

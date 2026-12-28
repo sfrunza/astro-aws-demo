@@ -18,6 +18,12 @@
       "version": "2.3.3",
       "framework": "astro",
       "registry": "default"
+    },
+    {
+      "name": "avatar",
+      "version": "2.1.2",
+      "framework": "astro",
+      "registry": "default"
     }
   ],
   "tailwind": {

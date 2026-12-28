@@ -1,8 +1,19 @@
 ---
+import { Button } from '@/components/starwind/button';
 import Layout from '@/layouts/Layout.astro';
 ---
 
 <Layout title="Not Found" description="Not found page of Astro AWS Demo">
-  <h1>404 - Not Found</h1>
-  <p>The page you are looking for does not exist.</p>
+  <div class="flex flex-col items-center">
+    <p class="text-base font-semibold text-muted-foreground/60">404</p>
+    <h1 class="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
+      Page not found
+    </h1>
+    <p class="mt-4 text-base text-muted-foreground">
+      Sorry, we couldn&apos;t find the page you&apos;re looking for.
+    </p>
+    <Button variant="outline" class="mt-4" size="sm" href="/">
+      Go back to home
+    </Button>
+  </div>
 </Layout>
