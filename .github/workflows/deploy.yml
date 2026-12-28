@@ -38,9 +38,20 @@ jobs:
           role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: us-east-1
 
-      - name: Deploy to S3
+      - name: Deploy HTML files
         run: |
-          aws s3 sync dist/ s3://${{ vars.AWS_S3_BUCKET }} --delete
+          aws s3 cp dist/ s3://${{ vars.AWS_S3_BUCKET }}/ \
+            --recursive \
+            --exclude "*" \
+            --include "*.html" \
+            --cache-control "public, max-age=0, must-revalidate"
+
+      - name: Deploy static assets
+        run: |
+          aws s3 cp dist/ s3://${{ vars.AWS_S3_BUCKET }}/ \
+            --recursive \
+            --exclude "*.html" \
+            --cache-control "public, max-age=31536000, immutable"
 
       - name: Invalidate CloudFront
         run: |
