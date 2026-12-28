@@ -1,8 +1,26 @@
 ---
 import Layout from '@/layouts/Layout.astro';
+import { breadcrumbSchema } from '@/lib/seo/schema';
+import { getSiteUrl } from '@/lib/seo/canonical';
+
+const siteUrl = getSiteUrl(Astro);
+
+const schema = [
+  breadcrumbSchema(
+    [
+      { name: 'Home', href: '/' },
+      { name: 'About', href: '/about' },
+    ],
+    siteUrl,
+  ),
+];
 ---
 
-<Layout title="About | Astro AWS Demo">
-  <h1>About Us</h1>
+<Layout
+  title="About"
+  description="About page of Astro AWS Demo"
+  schema={schema}
+>
+  <h1>About</h1>
   <p>This is our second static Astro page.</p>
 </Layout>

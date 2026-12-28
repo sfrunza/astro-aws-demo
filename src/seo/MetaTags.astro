@@ -1,0 +1,49 @@
+---
+import { resolveMetadata } from "@/lib/seo/metadata";
+import type { SeoProps } from "@/lib/seo/types";
+
+import Canonical from "./Canonical.astro";
+
+type Props = SeoProps;
+
+const meta = resolveMetadata(Astro.props, Astro);
+const { image } = meta;
+---
+
+<title>{meta.title}</title>
+{meta.description && <meta name="description" content={meta.description} />}
+<meta name="robots" content={meta.robots} />
+<Canonical href={meta.canonical} />
+
+<!-- Open Graph -->
+<meta property="og:type" content={meta.type} />
+<meta property="og:site_name" content={meta.siteName} />
+<meta property="og:locale" content={meta.locale} />
+<meta property="og:url" content={meta.canonical} />
+<meta property="og:title" content={meta.title} />
+{meta.description && (
+  <meta property="og:description" content={meta.description} />
+)}
+<meta property="og:image" content={image.src} />
+<meta property="og:image:alt" content={image.alt} />
+{image.width && (
+  <meta property="og:image:width" content={String(image.width)} />
+)}
+{image.height && (
+  <meta property="og:image:height" content={String(image.height)} />
+)}
+{meta.publishedTime && (
+  <meta property="article:published_time" content={meta.publishedTime} />
+)}
+{meta.modifiedTime && (
+  <meta property="article:modified_time" content={meta.modifiedTime} />
+)}
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={meta.title} />
+{meta.description && (
+  <meta name="twitter:description" content={meta.description} />
+)}
+<meta name="twitter:image" content={image.src} />
+<meta name="twitter:image:alt" content={image.alt} />

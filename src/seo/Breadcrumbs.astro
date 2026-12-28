@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import { buildBreadcrumbs } from "@/lib/seo/breadcrumbs";
+import { getSiteUrl } from "@/lib/seo/canonical";
+import { breadcrumbSchema } from "@/lib/seo/schema";
+import type { BreadcrumbItem } from "@/lib/seo/types";
+
+import JsonLd from "./JsonLd.astro";
+
+interface Props extends HTMLAttributes<"nav"> {
+  /** The pages below the homepage, ending with the current page. "Home" is added automatically. */
+  trail: BreadcrumbItem[];
+}
+
+const { trail, class: className, ...rest } = Astro.props;
+
+const items = buildBreadcrumbs(trail);
+const current = items.length - 1;
+---
+
+<nav aria-label="Breadcrumb" class={className} {...rest}>
+  <ol class="text-muted-foreground flex flex-wrap items-center gap-2 text-sm">
+    {items.map((item, index) => (
+      <li class="flex items-center gap-2">
+        {index > 0 && <span aria-hidden="true">/</span>}
+        {index === current ? (
+          <span aria-current="page" class="text-foreground font-medium">
+            {item.name}
+          </span>
+        ) : (
+          <a href={item.href} class="hover:text-foreground transition-colors">
+            {item.name}
+          </a>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<JsonLd schema={breadcrumbSchema(items, getSiteUrl(Astro))} />

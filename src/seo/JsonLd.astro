@@ -1,0 +1,17 @@
+---
+import { serializeJsonLd } from '@/lib/seo/schema';
+import type { JsonLdNode } from '@/lib/seo/types';
+
+interface Props {
+  /** A single node, or several nodes that are emitted together as one `@graph`. */
+  schema: JsonLdNode | JsonLdNode[];
+}
+
+const { schema } = Astro.props;
+---
+
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={serializeJsonLd(schema)}
+/>

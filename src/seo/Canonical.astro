@@ -1,0 +1,13 @@
+---
+import { getCanonicalUrl, getSiteUrl } from "@/lib/seo/canonical";
+
+interface Props {
+  /** Absolute canonical URL. Defaults to the URL of the current route. */
+  href?: string;
+}
+
+const { href = getCanonicalUrl(Astro.url.pathname, getSiteUrl(Astro)) } =
+  Astro.props;
+---
+
+<link rel="canonical" href={href} />
