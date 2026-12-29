@@ -8,8 +8,9 @@ import {
 import { SunIcon } from '@lucide/astro';
 import avatarImage from '@/assets/avatar.jpg';
 import { navigation } from '@/data/navigation';
+import { normalizePathname } from '@/lib/seo/canonical';
 
-const currentPath = Astro.url.pathname;
+const currentPath = normalizePathname(Astro.url.pathname);
 ---
 
 <header class="pointer-events-none relative z-50 flex flex-none flex-col">

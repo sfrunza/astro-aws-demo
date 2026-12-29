@@ -1,0 +1,60 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { getCollection, render } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import { formatDate, toDateTime } from '@/lib/format-date';
+import { Button } from '@/components/starwind/button';
+import { ArrowLeftIcon } from '@lucide/astro';
+
+export const getStaticPaths = (async () => {
+  const articles = await getCollection('articles');
+
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+---
+
+<Layout
+  title={article.data.title}
+  description={article.data.description}
+  type="article"
+  publishedTime={article.data.date}
+>
+  <div class="xl:relative">
+    <div class="mx-auto max-w-2xl">
+      <Button
+        href="/articles"
+        aria-label="Go back to articles"
+        variant="outline"
+        size="icon"
+        class="rounded-full mb-8 lg:absolute lg:-left-5 lg:-mt-2 lg:mb-0 xl:-top-1.5 xl:left-0 xl:mt-0"
+      >
+        <ArrowLeftIcon class="size-4" />
+      </Button>
+      <article>
+        <header class="flex flex-col">
+          <h1 class="mt-6 text-4xl font-bold tracking-tight sm:text-5xl">
+            {article.data.title}
+          </h1>
+          <time
+            datetime={toDateTime(article.data.date)}
+            class="order-first flex items-center text-base text-muted-foreground/50"
+          >
+            <span class="h-4 w-0.5 rounded-full bg-muted-foreground/20"></span>
+            <span class="ml-3">{formatDate(article.data.date)}</span>
+          </time>
+        </header>
+        <div class="mt-8 prose dark:prose-invert" data-mdx-content="true">
+          <Content />
+        </div>
+      </article>
+    </div>
+  </div>
+</Layout>
