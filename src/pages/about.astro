@@ -3,7 +3,7 @@ import Layout from '@/layouts/Layout.astro';
 import { breadcrumbSchema } from '@/lib/seo/schema';
 import { getSiteUrl } from '@/lib/seo/canonical';
 import { Picture } from 'astro:assets';
-import avatarImage from '@/assets/avatar.jpg';
+import avatarImage from '@/assets/images/avatar.jpg';
 
 const siteUrl = getSiteUrl(Astro);
 
@@ -29,9 +29,9 @@ const schema = [
         <Picture
           src={avatarImage}
           alt="Sergiu Frunza's avatar"
-          width={800}
-          height={800}
-          class="aspect-square rotate-3 rounded-2xl object-cover"
+          width={400}
+          height={400}
+          class="aspect-square rotate-2 rounded-2xl object-cover"
           loading="eager"
           title="Sergiu Frunza's avatar"
         />
