@@ -3,27 +3,11 @@ import '@/styles/starwind.css';
 import Header from '@/components/Header.astro';
 import MetaTags from '@/seo/MetaTags.astro';
 import type { SeoProps } from '@/lib/seo/types';
-// import JsonLd from '@/seo/JsonLd.astro';
-// import { getSiteUrl } from '@/lib/seo/canonical';
-// import {
-//   organizationSchema,
-//   webPageSchema,
-//   websiteSchema,
-// } from '@/lib/seo/schema';
-// import { resolveMetadata } from '@/lib/seo/metadata';
 import Footer from '@/components/Footer.astro';
 
 type Props = SeoProps;
 
 const { schema = [], ...seo } = Astro.props;
-
-// const siteUrl = getSiteUrl(Astro);
-// const graph = [
-//   organizationSchema(siteUrl),
-//   websiteSchema(siteUrl),
-//   webPageSchema(resolveMetadata(seo, Astro), siteUrl),
-//   ...schema,
-// ];
 
 Astro.response.headers.set(
   'X-Robots-Tag',
@@ -39,18 +23,8 @@ Astro.response.headers.set(
 
     <!-- SEO -->
     <MetaTags {...seo} />
-    <!-- <JsonLd schema={graph} /> -->
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#000000" />
-
-    <!-- Bing -->
-    <!-- <meta name="msvalidate.01" content="90DAE5F5BCDDB171441FFE72C2F92EF7" /> -->
-
-    <!-- Google -->
-    <!-- <meta
-      name="google-site-verification"
-      content="H0wIOjkWn-ePDNQWLKqd1ZzXncQz37x7mSBs1x3AbHQ"
-    /> -->
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any" />

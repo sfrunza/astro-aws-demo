@@ -6,10 +6,10 @@ export interface BusinessAddress {
 }
 
 export const company = {
-  name: 'Astro AWS Demo',
-  website: 'https://d3jgxjqpbuq7sf.cloudfront.net',
-  phone: '(508) 315-9458',
-  email: 'info@astro-aws-demo.com',
+  name: 'Personal website',
+  website: 'https://sfrunza.com',
+  phone: '(000) 000-0000 ',
+  email: 'info@sfrunza.com',
   addresses: [
     {
       address: '123 Main St.',

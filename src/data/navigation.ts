@@ -5,10 +5,6 @@ export interface NavigationItem {
 
 export const navigation: NavigationItem[] = [
   {
-    label: 'About',
-    href: '/about',
-  },
-  {
     label: 'Articles',
     href: '/articles',
   },

@@ -5,7 +5,7 @@ import type { PageContext, ResolvedMetadata, SeoProps } from './types';
 
 export const siteDefaults = {
   name: company.name,
-  titleBrand: 'Astro AWS Demo',
+  titleBrand: 'Sergiu Frunza',
   titleSeparator: ' | ',
   /** Open Graph locale. */
   locale: 'en_US',
